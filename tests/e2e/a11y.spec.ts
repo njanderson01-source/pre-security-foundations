@@ -17,6 +17,33 @@ for (const theme of ["dark", "light"]) {
   });
 }
 
+for (const theme of ["dark", "light"]) {
+  test(`axe: answer states (wrong, hint, correct, progress) pass AA (${theme})`, async ({ page }) => {
+    await page.goto("/#/");
+    await page.evaluate(async () => { await new Promise<void>((res) => { const r = indexedDB.deleteDatabase("presec"); r.onsuccess = r.onerror = r.onblocked = () => res(); }); });
+    await page.reload();
+    if (theme === "light") { await page.goto("/#/settings"); await page.getByLabel("Light").check(); }
+    await page.goto("/#/room/dns-in-detail/1");
+    const q = page.locator('[data-qkey="dns-in-detail/what/q1"]');
+    await q.locator("input.answer").fill("wrong");
+    await q.getByRole("button", { name: "Submit" }).click();
+    await q.getByRole("button", { name: "Hint" }).click();
+    await expect(q.locator(".hint")).toBeVisible();
+    const scan = async (label: string) => {
+      const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      const v = r.violations.map((x) => `${label} ${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(", ")}`);
+      expect(v, v.join("\n")).toEqual([]);
+    };
+    await scan("wrong+hint");
+    await q.locator("input.answer").fill("domain name system");
+    await q.getByRole("button", { name: "Submit" }).click();
+    await expect(q.locator(".feedback")).toContainText("Correct");
+    await scan("correct");
+    await page.goto("/#/"); await scan("home with progress");
+    await page.goto("/#/review"); await scan("review");
+  });
+}
+
 test("reduced motion is honoured", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#/");

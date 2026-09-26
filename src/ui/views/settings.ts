@@ -10,7 +10,7 @@ export function applySettings(theme: Theme, reduceMotion: boolean) {
   document.documentElement.dataset.theme = theme;
   if (reduceMotion) document.documentElement.dataset.motion = "reduce"; else delete document.documentElement.dataset.motion;
   const dark = theme === "dark" || (theme === "system" && !matchMedia("(prefers-color-scheme: light)").matches);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#000000" : "#ffffff");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#141b21" : "#ffffff");
 }
 
 export function settingsView(ctx: AppCtx): HTMLElement {
