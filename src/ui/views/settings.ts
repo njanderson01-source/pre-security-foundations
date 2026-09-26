@@ -59,7 +59,7 @@ export function settingsView(ctx: AppCtx): HTMLElement {
       applySettings(preview.state.settings.theme, preview.state.settings.reduceMotion);
       status.textContent = "Backup restored.";
       ctx.toast("Progress restored from backup.", "ok");
-      ctx.navigate("#/settings");
+      if (location.hash === "#/settings") ctx.navigate("#/settings"); // re-render with fresh numbers, unless the learner already moved on
     } catch (e) { status.textContent = `Couldn't restore: ${(e as Error).message}`; ctx.toast("Restore failed. Your progress was not changed.", "error"); }
   });
 
@@ -72,7 +72,7 @@ export function settingsView(ctx: AppCtx): HTMLElement {
       await ctx.repo.replace(emptyState());
       applySettings("dark", false);
       ctx.toast("All progress was reset.", "ok");
-      ctx.navigate("#/settings");
+      if (location.hash === "#/settings") ctx.navigate("#/settings"); // re-render with fresh numbers, unless the learner already moved on
     } catch (e) { status.textContent = `Reset failed: ${(e as Error).message}`; }
   });
 
