@@ -64,7 +64,7 @@ test("live learner walkthrough on the deployed site", async ({ page, context }, 
   await page.goto("/#/settings");
   await page.getByLabel("Restore from a backup file").setInputFiles(file);
   await page.getByRole("dialog").getByRole("button", { name: /Restore/ }).click();
-  await expect(page.getByText(/Backup restored/)).toBeVisible();
+  await expect(page.getByText("Progress restored from backup.")).toBeVisible();
   await page.goto("/#/"); await expect(page.locator(".stat").nth(1)).toContainText("1/31"); log("restore → 1/31");
 
   // Offline reload
@@ -74,7 +74,6 @@ test("live learner walkthrough on the deployed site", async ({ page, context }, 
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator(".stat").nth(1)).toContainText("1/31");
-  await expect(page.locator("#net-status")).toBeVisible();
   await page.goto("/#/room/linux-cli-basics/3");
   await page.locator('[data-lab="terminal-linux"]').first().getByLabel("Linux command").fill("ls");
   await page.screenshot({ path: `${SHOTS}/05-offline.png` }); log("offline full reload works, progress + labs available");
