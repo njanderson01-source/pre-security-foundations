@@ -25,12 +25,12 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   // Navigations: network first (fresh HTML), fall back to the cached app shell when offline.
   if (req.mode === "navigate") {
-    event.respondWith(fetch(req).catch(async () => (await caches.match("/index.html", { cacheName: CACHE })) || Response.error()));
+    event.respondWith(fetch(req).catch(async () => (await caches.match("/index.html", { cacheName: CACHE, ignoreVary: true })) || Response.error()));
     return;
   }
   // Static assets: cache first (file names are content-hashed), then network, caching anything new.
   event.respondWith((async () => {
-    const hit = await caches.match(req, { cacheName: CACHE, ignoreSearch: true });
+    const hit = await caches.match(req, { cacheName: CACHE, ignoreSearch: true, ignoreVary: true });
     if (hit) return hit;
     const res = await fetch(req);
     if (res.ok && res.type === "basic") { const c = await caches.open(CACHE); c.put(req, res.clone()); }

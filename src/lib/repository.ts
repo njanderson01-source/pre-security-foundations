@@ -34,9 +34,10 @@ export class Repository {
     this.schedule();
   }
 
+  /** Coalesce updates made in the same tick, then write straight away so a quick reload or tab close never loses an answer. */
   private schedule() {
-    if (this.timer) clearTimeout(this.timer);
-    this.timer = setTimeout(() => { void this.flush(); }, 250);
+    if (this.timer) return;
+    this.timer = setTimeout(() => { this.timer = null; void this.flush(); }, 0);
   }
 
   /** Write now (also called on page hide). Serialised so writes never overlap. */
