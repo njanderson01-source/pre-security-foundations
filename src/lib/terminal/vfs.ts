@@ -25,7 +25,7 @@ export class VirtualFS {
     const dir: DirNode = { type: "dir", children: {}, owner, mode, mtime: FIXED_TIME };
     for (const [name, v] of Object.entries(seed)) {
       if (typeof v === "string") dir.children[name] = { type: "file", content: v, owner, mode: 0o644, mtime: FIXED_TIME };
-      else if ("$file" in v && typeof v.$file === "string") dir.children[name] = { type: "file", content: v.$file, owner: v.owner ?? owner, mode: v.mode ?? 0o644, mtime: FIXED_TIME };
+      else if ("$file" in v && typeof v.$file === "string") { const f = v as { $file: string; owner?: string; mode?: number }; dir.children[name] = { type: "file", content: f.$file, owner: f.owner ?? owner, mode: f.mode ?? 0o644, mtime: FIXED_TIME }; }
       else if ("$dir" in v) dir.children[name] = this.build(v.$dir as Seed, (v as { owner?: string }).owner ?? owner, (v as { mode?: number }).mode ?? 0o755);
       else dir.children[name] = this.build(v as Seed, owner, 0o755);
     }

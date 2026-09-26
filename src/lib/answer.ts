@@ -23,7 +23,10 @@ function normHex(s: string) {
 function normBin(s: string) {
   return s.replace(/0b/gi, "").replace(/[\s,]/g, "").replace(/^0+(?=.)/, "");
 }
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 function toNumber(s: string): number | null {
+  const word = NUMBER_WORDS.indexOf(s.trim().toLowerCase().replace(/[.!]$/, ""));
+  if (word >= 0) return word;
   const t = s.trim().replace(/,/g, "").replace(/\s+/g, "");
   if (!/^[-+]?\d+(\.\d+)?$/.test(t)) return null;
   return Number(t);

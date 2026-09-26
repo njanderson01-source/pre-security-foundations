@@ -1,9 +1,17 @@
 /** Curriculum data model: Path → Module → Room → Task → Question (mirrors the TryHackMe structure). */
 
 export type LabId =
-  | "terminal-linux" | "terminal-windows" | "dns" | "subnet" | "http" | "osi" | "handshake"
-  | "base-convert" | "color" | "encoding" | "caesar" | "webcrypto" | "sql"
-  | "component-match" | "boot-order" | "cia-sort" | "firewall" | "dirscan" | "siem" | "phish";
+  | "terminal-linux" | "terminal-windows" | "dns" | "subnet" | "http" | "osi"
+  | "seq-client-server" | "seq-arp" | "seq-dhcp" | "seq-tcp" | "seq-lan" | "seq-dns" | "seq-web"
+  | "base-convert" | "color" | "encoding" | "caesar" | "webcrypto" | "sql" | "password"
+  | "component-match" | "boot-order" | "cia-sort" | "firewall" | "dirscan" | "siem" | "idor" | "html-injection";
+
+export const LAB_IDS: LabId[] = [
+  "terminal-linux", "terminal-windows", "dns", "subnet", "http", "osi",
+  "seq-client-server", "seq-arp", "seq-dhcp", "seq-tcp", "seq-lan", "seq-dns", "seq-web",
+  "base-convert", "color", "encoding", "caesar", "webcrypto", "sql", "password",
+  "component-match", "boot-order", "cia-sort", "firewall", "dirscan", "siem", "idor", "html-injection",
+];
 
 export interface TextQuestion {
   kind: "text";

@@ -62,3 +62,12 @@ describe("checkAnswer", () => {
     expect(checkAnswer({ kind: "confirm", id: "a", prompt: "" }, true)).toBe(true);
   });
 });
+
+describe("number words", () => {
+  it("accepts spelled-out small numbers in number mode", () => {
+    expect(checkText({ accept: ["6"], mode: "number" }, "six")).toBe(true);
+    expect(checkText({ accept: ["6"], mode: "number" }, "Six.")).toBe(true);
+    expect(checkText({ accept: ["6"], mode: "number" }, "seven")).toBe(false);
+    expect(checkText({ accept: ["16777216"], mode: "number" }, "16,777,216")).toBe(true);
+  });
+});

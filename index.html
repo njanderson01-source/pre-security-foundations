@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pre-Security Foundations</title>
+  <meta name="description" content="Free, offline-capable course on the computer basics you need for cyber security: computers, operating systems, software, networking, the web, attacks and defences.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="Pre-Security Foundations, home">Pre-Security <span class="dim">Foundations</span></a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#/" data-nav="home">Path</a>
+        <a href="#/review" data-nav="review">Review <span class="badge" data-review-count hidden></span></a>
+        <a href="#/labs" data-nav="labs">Labs</a>
+        <a href="#/glossary" data-nav="glossary">Glossary</a>
+        <a href="#/settings" data-nav="settings">Settings</a>
+      </nav>
+    </div>
+    <p id="net-status" class="net-status" role="status" hidden>You're offline. Lessons, quizzes and most labs still work; DNS and HTTP labs need a connection.</p>
+  </header>
+  <main id="main" tabindex="-1"><div class="page"><p class="muted">Loading…</p></div></main>
+  <nav class="bottomnav" aria-label="Main (mobile)">
+    <a href="#/" data-nav="home"><span aria-hidden="true" class="ico">◧</span>Path</a>
+    <a href="#/review" data-nav="review"><span aria-hidden="true" class="ico">↺</span>Review<span class="badge" data-review-count hidden></span></a>
+    <a href="#/labs" data-nav="labs"><span aria-hidden="true" class="ico">⌘</span>Labs</a>
+    <a href="#/glossary" data-nav="glossary"><span aria-hidden="true" class="ico">≡</span>Glossary</a>
+    <a href="#/settings" data-nav="settings"><span aria-hidden="true" class="ico">⚙</span>Settings</a>
+  </nav>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <noscript><p class="page">This app needs JavaScript to run.</p></noscript>
+</body>
+</html>

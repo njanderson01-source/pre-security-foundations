@@ -97,7 +97,7 @@ describe("http builder", () => {
     expect(cors.warnings.join(" ")).toMatch(/doesn't send CORS/);
   });
   it("sends with fetch and returns status and headers", async () => {
-    const f = vi.fn(async () => new Response('{"ok":true}', { status: 201, statusText: "Created", headers: { "content-type": "application/json" } }));
+    const f = vi.fn(async (_u: unknown, _i?: RequestInit) => new Response('{"ok":true}', { status: 201, statusText: "Created", headers: { "content-type": "application/json" } }));
     const r = buildRequest("POST", "https://httpbin.org/post", [["Content-Type", "application/json"]], '{"a":1}') as Exclude<ReturnType<typeof buildRequest>, { error: string }>;
     const res = await sendRequest(r, f as unknown as typeof fetch);
     expect(res.status).toBe(201);
