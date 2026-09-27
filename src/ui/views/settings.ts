@@ -9,7 +9,7 @@ import { questionIndex } from "../qindex";
 export function applySettings(theme: Theme, reduceMotion: boolean) {
   document.documentElement.dataset.theme = theme;
   if (reduceMotion) document.documentElement.dataset.motion = "reduce"; else delete document.documentElement.dataset.motion;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#1D7369"); // matches the teal header in both themes
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#708090"); // matches the slate header in both themes
 }
 
 export function settingsView(ctx: AppCtx): HTMLElement {
