@@ -16,7 +16,7 @@ export function settingsView(ctx: AppCtx): HTMLElement {
   const s = ctx.repo.state;
   const status = h("p", { class: "status", role: "status", "aria-live": "polite" });
 
-  const themes: [Theme, string][] = [["dark", "Dark (default)"], ["light", "Light"], ["system", "Match my device"]];
+  const themes: [Theme, string][] = [["dark", "Silver (default)"], ["light", "Light"], ["system", "Match my device"]];
   const themeFs = h("fieldset", { class: "radios" }, h("legend", null, "Theme"), themes.map(([v, l]) => {
     const r = h("input", { type: "radio", name: "theme", value: v, id: `theme-${v}`, checked: s.settings.theme === v });
     r.addEventListener("change", () => { ctx.update((st) => ({ ...st, settings: { ...st.settings, theme: v } })); applySettings(v, ctx.repo.state.settings.reduceMotion); status.textContent = `Theme: ${l}.`; });

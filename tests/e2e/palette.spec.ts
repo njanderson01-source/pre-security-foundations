@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { completeRoom, freshStart } from "./helpers";
-const out = "/workspace/presec/screenshots/five-colors-v2";
+const out = "/workspace/presec/screenshots/five-colors-v3";
 const ALLOWED = new Set(["rgb(216, 90, 79)", "rgb(5, 21, 41)", "rgb(209, 213, 219)", "rgb(29, 115, 105)", "rgb(255, 255, 255)"]);
 const top = async (page: Page, sel: string, off = 90) => { await page.locator(sel).first().evaluate((el, o) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - o, behavior: "instant" }), off); await page.waitForTimeout(350); };
 async function audit(page: Page, label: string, bad: string[]) {
