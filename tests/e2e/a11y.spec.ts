@@ -30,6 +30,7 @@ for (const theme of ["dark", "light"]) {
     await q.getByRole("button", { name: "Hint" }).click();
     await expect(q.locator(".hint")).toBeVisible();
     const scan = async (label: string) => {
+      await page.waitForTimeout(350); // let colour transitions finish (nav links animate colour)
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
       const v = r.violations.map((x) => `${label} ${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(", ")}`);
       expect(v, v.join("\n")).toEqual([]);
