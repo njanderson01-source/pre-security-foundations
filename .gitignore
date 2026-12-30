@@ -12,3 +12,11 @@ __pycache__
 .venv
 test-results
 playwright-report
+coverage
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea
+.vscode

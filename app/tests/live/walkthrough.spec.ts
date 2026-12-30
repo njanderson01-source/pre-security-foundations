@@ -1,12 +1,13 @@
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { completeRoom, freshStart, openTask } from "../e2e/helpers";
 
-const SHOTS = "/workspace/presec/screenshots/live";
+const SHOTS = process.env.SHOT_DIR ?? "test-results/live-screenshots";
 test.skip(!process.env.BASE_URL, "live only");
 
 test("live learner walkthrough on the deployed site", async ({ page, context }, info) => {
   const log = (s: string) => console.log(`LIVE ✓ ${s}`);
+  mkdirSync(SHOTS, { recursive: true });
   await freshStart(page);
   await expect(page.locator(".stat").nth(1)).toContainText("0/31"); log("open app, fresh state");
 

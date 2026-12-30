@@ -1,5 +1,5 @@
 /*
- * Pre-Security Foundations: same layout/type system as NJ's Python tutor (huge thin Inter Tight headings, Inter UI,
+ * Pre-Security Foundations: large thin Inter Tight headings, Inter UI,
  * 1px hairlines, 2px-radius buttons).
  * Palette = EXACTLY five colours, no tints/shades/opacity:
  *   Slate Gray #708090 · Deep Navy #0F172A · Bright Teal #0EA5A4 · Cool Silver #CBD5E1 · Off-White #F8FAFC
@@ -206,7 +206,7 @@ legend { font-size: .85rem; color: var(--muted); font-weight: 500; margin-bottom
 details > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--muted); }
 details > summary:hover { color: var(--heading); }
 
-/* Tasks (accordion, like THM) */
+/* Tasks (accordion) */
 .tasks { margin-top: 1.5rem; }
 .task { margin: 0 0 12px; }
 .task-h { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--card-edge); }

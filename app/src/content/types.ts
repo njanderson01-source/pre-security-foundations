@@ -1,4 +1,4 @@
-/** Curriculum data model: Path → Module → Room → Task → Question (mirrors the TryHackMe structure). */
+/** Curriculum data model: Path → Module → Room → Task → Question. */
 
 export type LabId =
   | "terminal-linux" | "terminal-windows" | "dns" | "subnet" | "http" | "osi"
@@ -21,7 +21,7 @@ export interface TextQuestion {
   accept: string[];
   /** Extra normalisation: "hex"/"binary" strip spaces & prefixes, "number" compares numeric value, "set" = comma list in any order. */
   mode?: "plain" | "hex" | "binary" | "number" | "set" | "exact";
-  /** Shown as the input placeholder, e.g. "***.***" style answer format like THM. */
+  /** Shown as the input placeholder, e.g. a masked answer format. */
   format?: string;
   hint: string;
   explain: string;
@@ -37,7 +37,7 @@ export interface ChoiceQuestion {
   explain: string;
 }
 
-/** "No answer needed" confirmation, like THM's reading tasks. */
+/** "No answer needed" confirmation for reading tasks. */
 export interface ConfirmQuestion {
   kind: "confirm";
   id: string;
@@ -57,7 +57,7 @@ export interface Task {
 
 export interface Room {
   id: string;
-  /** Official TryHackMe room code this room mirrors (structure only; text is original). */
+  /** Public room code used only to keep the outline aligned; lesson text is original. */
   thmCode: string;
   title: string;
   summary: string;

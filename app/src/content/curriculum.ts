@@ -10,7 +10,7 @@ import { m7 } from "./m7-attacks";
 export const PATH = {
   title: "Pre Security",
   subtitle: "Computer basics for a career in cyber security",
-  note: "Structure mirrors TryHackMe's Pre Security path (2026 revision): same modules, rooms and order. All lesson text here is original.",
+  note: "Curriculum outline inspired by the topics in TryHackMe's Pre-Security path; all lesson text is original. Not affiliated with or endorsed by TryHackMe.",
 };
 
 /** Modules in the official 2026 path order (verified from tryhackme.com/path/outline/presecurity on 2026-09-26). */

@@ -15,7 +15,7 @@ export const m7: Module = {
           id: "intro", title: "Introduction",
           body: `<p>You now know how computers, operating systems, software, networks and the web work. The big question for the rest of your journey is: <strong>what exactly are we protecting?</strong></p>
 <p>Security people answer with a simple model called the <strong>CIA Triad</strong>. It has nothing to do with the intelligence agency. It stands for <strong>C</strong>onfidentiality, <strong>I</strong>ntegrity and <strong>A</strong>vailability. Almost every attack damages at least one of these, and every defence protects at least one.</p>`,
-          questions: [done("I'm ready to start!")],
+          questions: [done("I've read the introduction to the CIA Triad.")],
         },
         {
           id: "understanding", title: "Understanding the CIA Triad",
@@ -26,11 +26,11 @@ export const m7: Module = {
 </ul>
 <p>The pillars can pull against each other. Locking a file so tightly that nobody can open it keeps it confidential but destroys its availability. Good security is about balance.</p>`,
           questions: [
-            text("q1", "Which pillar focuses on preventing unauthorised modification of data?", ["integrity"], "Is the data still correct?", "Integrity protects data from unauthorised changes."),
-            text("q2", "Which pillar focuses on preventing unauthorised access to data?", ["confidentiality"], "Keeping secrets secret.", "Confidentiality."),
-            text("q3", "Which pillar ensures data is there for users when they need it?", ["availability"], "Can you get to it?", "Availability."),
-            text("q4", "If you can no longer trust that data is accurate, which pillar has been harmed?", ["integrity"], "Trustworthy = unaltered.", "Integrity."),
-            text("q5", "What is the collective name for these three pillars?", ["cia triad", "the cia triad", "cia", "cia triangle"], "Three letters + a word for a group of three.", "The CIA Triad."),
+            text("q1", "Which CIA pillar is about stopping unauthorised changes to data?", ["integrity"], "Is the data still correct?", "Integrity protects data from unauthorised changes."),
+            text("q2", "Which CIA pillar is about keeping data away from people who should not see it?", ["confidentiality"], "Keeping secrets secret.", "Confidentiality."),
+            text("q3", "Which CIA pillar is about systems and data being usable when people need them?", ["availability"], "Can you get to it?", "Availability."),
+            text("q4", "If records can no longer be trusted because someone altered them, which pillar failed?", ["integrity"], "Trustworthy = unaltered.", "Integrity."),
+            text("q5", "What name is used for confidentiality, integrity and availability together?", ["cia triad", "the cia triad", "cia", "cia triangle"], "Three letters + a word for a group of three.", "The CIA Triad."),
           ],
         },
         {
@@ -48,7 +48,7 @@ export const m7: Module = {
         {
           id: "conclusion", title: "Conclusion",
           body: `<p>Whenever you meet a new attack or defence from now on, ask which pillar it targets or protects. The next room looks at the main tool for confidentiality and integrity: <strong>cryptography</strong>.</p>`,
-          questions: [done("Complete this room.")],
+          questions: [done("I've finished the CIA Triad room.")],
         },
       ],
       recap: ["Confidentiality: only authorised people can see data (encryption, access control).", "Integrity: data isn't changed without authorisation (hashes, signatures, permissions, logs).", "Availability: systems and data are there when needed (backups, redundancy, DDoS protection).", "The pillars trade off against each other; use them as a mindset for every system."],
