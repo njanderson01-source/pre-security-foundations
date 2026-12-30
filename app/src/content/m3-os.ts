@@ -8,14 +8,14 @@ export const m3: Module = {
   rooms: [
     {
       id: "operating-systems-introduction", thmCode: "operatingsystemsintroduction", title: "Operating Systems: Introduction", minutes: 45,
-      summary: "The invisible manager between you, your apps and the hardware.",
+      summary: "How the operating system sits between you, your apps, and the hardware.",
       objectives: ["List the main jobs of an operating system", "Explain kernel space vs user space", "Compare GUI and CLI, and name the major OS families"],
       tasks: [
         {
           id: "intro", title: "Introduction",
           body: `<p>You tap an app and it opens; you save a file and it's there tomorrow; music plays while you browse. Something is coordinating all of that: the <strong>operating system (OS)</strong>. In the last module you met the hardware. Now you'll meet the software that runs it.</p>
-<p>By the end of this room you'll be able to explain what an OS is responsible for, why some code gets more power than other code, and how people interact with an OS.</p>`,
-          questions: [done("I understand the objectives and I'm ready to learn about operating systems!")],
+<p>This room covers the jobs an OS does, why the kernel has more power than ordinary apps, and the two main ways people control a computer: windows and typed commands.</p>`,
+          questions: [done("I've read the goals for this operating systems room.")],
         },
         {
           id: "manager", title: "The Invisible Manager",
@@ -57,7 +57,7 @@ export const m3: Module = {
         {
           id: "conclusion", title: "Conclusion",
           body: `<p>The OS manages processes, memory, files, devices and users. The kernel runs with full privileges in kernel space, while apps run restricted in user space and ask the kernel for help. You interact through a GUI or a CLI, and the main families are Windows, macOS, Linux, Android and iOS. Next up: a closer look at Windows.</p>`,
-          questions: [done("Complete the room and continue!")],
+          questions: [done("I've finished this operating systems overview.")],
         },
       ],
       recap: ["The OS manages processes, memory, files, devices (via drivers) and users/security.", "Kernel space = full hardware access; user space = restricted apps that use system calls.", "GUI for discoverability, CLI for speed, automation and servers.", "Main OS families: Windows, macOS, Linux, Android, iOS."],
@@ -70,8 +70,8 @@ export const m3: Module = {
         {
           id: "intro", title: "Introduction",
           body: `<p>Microsoft Windows is the operating system you're most likely to meet at school, at work and in corporate networks, so security teams defend it every day. This room is a guided tour of the parts that matter most.</p>
-<p><em>Note:</em> this app can't run real Windows in your browser, and it doesn't fake a Windows desktop. Instead, each task explains where things are and why they matter. If you have a Windows PC (like your Lenovo laptop), follow along on it: every path mentioned here is real.</p>`,
-          questions: [done("I'm ready to learn about Windows!")],
+<p><em>Note:</em> this app can't run real Windows in your browser, and it doesn't fake a Windows desktop. Instead, each task explains where things are and why they matter. If you have a Windows PC, follow along on it: every path mentioned here is real.</p>`,
+          questions: [done("I've read the goals for this Windows tour.")],
         },
         {
           id: "workspace", title: "Exploring the Windows Workspace",
@@ -114,7 +114,7 @@ export const m3: Module = {
         {
           id: "conclusion", title: "Conclusion",
           body: `<p>You toured the Windows desktop, File Explorer and its folder layout, app management, Settings, Windows Update, Task Manager, account types with UAC, and Windows Security with Defender. Next you'll control an operating system without a mouse: the Linux command line.</p>`,
-          questions: [done("Complete the room and continue!")],
+          questions: [done("I've finished the Windows desktop tour.")],
         },
       ],
       recap: ["Key places: taskbar, Start, File Explorer (C:\\Users, C:\\Windows, C:\\Program Files), Settings → System → About.", "Keep Windows updated; uninstall unused apps; show file extensions.", "Task Manager (Ctrl+Shift+Esc) shows processes, performance and signed-in users.", "Use a standard account; UAC prompts before admin changes; Defender scans for malware (test with EICAR)."],
@@ -178,7 +178,7 @@ export const m3: Module = {
         {
           id: "conclusion", title: "Conclusion",
           body: `<p>You navigated with <code>pwd</code>, <code>ls</code> and <code>cd</code>, read files with <code>cat</code>, uncovered hidden dot-files, searched with <code>find</code> and <code>grep</code>, and chained tools with pipes to investigate a log. That's the daily toolkit of many security jobs. Next: the Windows command line.</p>`,
-          questions: [done("Complete the room and continue!")],
+          questions: [done("I've finished the Linux command-line practice.")],
         },
       ],
       recap: ["pwd (where am I), ls -la (list, incl. hidden + details), cd (move), cat (read).", "Dot-files are hidden by convention only: always check with ls -a.", "grep searches text, find searches names, | pipes output into the next command, > writes to a file.", "/var/log/auth.log records logins: failed attempts from one IP suggest password guessing."],
@@ -233,7 +233,7 @@ export const m3: Module = {
         {
           id: "conclusion", title: "Conclusion",
           body: `<p>You navigated Windows from the command line (<code>cd</code>, <code>dir</code>, <code>type</code>), searched subfolders with <code>dir /s</code> and text with <code>findstr</code>, and gathered system information with <code>whoami</code>, <code>hostname</code>, <code>systeminfo</code>, <code>ipconfig</code> and <code>tasklist</code>. Try the same commands in a real Command Prompt on your Windows laptop to see your real values.</p>`,
-          questions: [done("Complete the room and continue!")],
+          questions: [done("I've finished the Windows command-line practice.")],
         },
       ],
       recap: ["cd shows/changes folder, dir lists (/b bare, /s search subfolders), type prints files.", "Windows paths use backslashes and aren't case-sensitive; quote names with spaces.", "whoami, hostname, ver, systeminfo, ipconfig, tasklist answer 'who, what, where'.", "findstr searches text; | pipes output between commands (tasklist | findstr chrome)."],

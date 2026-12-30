@@ -14,7 +14,7 @@ export interface QuestionOpts {
   onFocusQuestion?: (q: Question, lastAnswer?: string, wrong?: boolean) => void;
 }
 
-/** A THM-style question row: prompt, answer box (or options), Submit, Hint, feedback. */
+/** A question row: prompt, answer box (or options), Submit, Hint, feedback. */
 export function questionView(o: QuestionOpts): HTMLElement {
   const { ctx, q, key } = o;
   const id = newId("q");

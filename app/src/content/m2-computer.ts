@@ -64,7 +64,7 @@ export const m2: Module = {
           id: "conclusion", title: "Conclusion",
           body: `<p>You now know the core parts of a computer (CPU, RAM, storage, motherboard, PSU, GPU, NIC) and the boot sequence: power → firmware (UEFI/BIOS) → POST → boot device → bootloader → operating system.</p>
 <p>These ideas come back again and again in security: memory attacks, disk forensics, bootkits, hardware theft. Next, you'll see how different mixes of these same parts produce very different kinds of computers.</p>`,
-          questions: [done("I'm ready to discover the different types of computers!")],
+          questions: [done("I've finished the inside-a-computer room.")],
         },
       ],
       recap: ["CPU executes instructions; RAM is fast volatile working memory; storage (SSD/HDD) keeps data without power.", "The motherboard connects everything; the PSU powers it; the GPU does parallel maths; the NIC connects to networks.", "Boot: power → UEFI/BIOS firmware → POST → boot device → bootloader loads the kernel → OS.", "Secure Boot and firmware passwords protect the start-up process from tampering."],

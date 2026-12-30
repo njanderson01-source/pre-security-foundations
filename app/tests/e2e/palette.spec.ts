@@ -1,6 +1,7 @@
+import { mkdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { completeRoom, freshStart } from "./helpers";
-const out = process.env.PALETTE_OUT || "/workspace/presec/screenshots/final-local";
+const out = process.env.PALETTE_OUT || "test-results/palette";
 const ALLOWED = new Set(["rgb(112, 128, 144)", "rgb(15, 23, 42)", "rgb(14, 165, 164)", "rgb(203, 213, 225)", "rgb(248, 250, 252)"]);
 const top = async (page: Page, sel: string, off = 90) => { await page.locator(sel).first().evaluate((el, o) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - o, behavior: "instant" }), off); await page.waitForTimeout(350); };
 async function audit(page: Page, label: string, bad: string[]) {
@@ -24,6 +25,7 @@ for (const theme of ["dark", "light"]) {
   test(`palette: only the five exact colours are used (${theme}) + preview shots`, async ({ page }, info) => {
     test.skip(info.project.name !== "s25fe", "phone-size screenshots only");
     test.setTimeout(120_000);
+    mkdirSync(out, { recursive: true });
     const bad: string[] = [];
     await freshStart(page);
     if (theme === "light") { await page.goto("/#/settings"); await page.getByLabel("Light").check(); await page.waitForTimeout(300); }

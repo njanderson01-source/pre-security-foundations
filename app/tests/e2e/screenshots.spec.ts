@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import { test } from "@playwright/test";
 import { answerTask, freshStart, openTask } from "./helpers";
 
-const DIR = process.env.SHOT_DIR ?? "/workspace/presec/screenshots";
+const DIR = process.env.SHOT_DIR ?? "test-results/screenshots";
 
 test("capture mobile screenshots", async ({ page }, info) => {
   test.skip(info.project.name !== "s25fe", "screenshots from the Galaxy S25 FE viewport only");

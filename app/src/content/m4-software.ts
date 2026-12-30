@@ -14,7 +14,7 @@ export const m4: Module = {
         {
           id: "intro", title: "Introduction",
           body: `<p>Everything a computer stores (photos, passwords, music, this sentence) ends up as numbers, and those numbers are stored as patterns of two states. In this room you'll see how colours and numbers are represented, and learn to read <strong>binary</strong> and <strong>hexadecimal</strong>, which show up constantly in security: memory addresses, file signatures, hashes, network packets.</p>`,
-          questions: [done("Time to dive into colours and numbers!")],
+          questions: [done("I've read the goals for this numbers and colours room.")],
         },
         {
           id: "colours", title: "Representing Colours",
@@ -63,14 +63,14 @@ export const m4: Module = {
           id: "intro", title: "Introduction",
           body: `<p>If computers only store numbers, text needs an agreed lookup table: "65 means A, 66 means B…". That table is a <strong>character encoding</strong>. When sender and receiver use different tables, you get garbled text like <code>cafÃ©</code> instead of <code>café</code>. You may have seen this in emails or on websites.</p>
 <p>Encodings also matter in security: attackers hide payloads with unusual encodings, and <em>homoglyphs</em> (look-alike characters from other alphabets) are used to fake domain names in phishing.</p>`,
-          questions: [done("Time to dive into encoding.")],
+          questions: [done("I've read the goals for this encoding room.")],
         },
         {
           id: "ascii", title: "ASCII",
           lab: "encoding",
           body: `<p><strong>ASCII</strong> (American Standard Code for Information Interchange, 1963) uses <strong>7 bits</strong>, so it has 2⁷ = <strong>128</strong> codes (0–127):</p>
 <ul><li><strong>0–31 and 127</strong>: invisible <em>control characters</em> from the teleprinter era, like 7 = BEL (ring the bell), 9 = TAB, 10 = LF (line feed, a new line on Linux), 13 = CR (carriage return; Windows ends lines with CR+LF).</li><li><strong>32</strong>: space. <strong>48–57</strong>: digits 0–9. <strong>65–90</strong>: A–Z. <strong>97–122</strong>: a–z. The rest are punctuation and symbols.</li></ul>
-<p>Notice that upper- and lowercase letters are exactly 32 apart (A = 65, a = 97), a single bit different. So "TryHackMe" stored in ASCII is just the bytes 84 114 121 72 97 99 107 77 101.</p>
+<p>Notice that upper- and lowercase letters are exactly 32 apart (A = 65, a = 97), a single bit different. So "example" stored in ASCII is just the bytes 101 120 97 109 112 108 101.</p>
 <p>ASCII only covers English. For é, ñ, €, Cyrillic, Arabic, Chinese or emoji, there's no room in 7 bits. Various 8-bit "extended ASCII" tables (like Windows-1252 and ISO-8859-1) each added 128 regional characters, but they conflicted with each other.</p>
 <p>Type characters into the encoding lab to see their codes.</p>`,
           questions: [

@@ -86,6 +86,6 @@ export function settingsView(ctx: AppCtx): HTMLElement {
       h("div", { class: "row" }, resetBtn)),
     status,
     h("section", null, h("h2", null, "About"),
-      h("p", null, `Pre-Security Foundations v${__APP_VERSION__}. A free, offline-capable study app. The structure mirrors TryHackMe's Pre Security path (2026); all lesson text is original. Not affiliated with TryHackMe.`),
+      h("p", null, `Pre-Security Foundations v${__APP_VERSION__}. A free, offline-capable study app. Curriculum outline inspired by the topics in TryHackMe's Pre-Security path; all lesson text is original. Not affiliated with or endorsed by TryHackMe.`),
       h("p", { class: "small muted" }, "The Ask Grok / Ask Kimi buttons open those sites in a new tab with your question pre-filled (and copied). This app never sends your data anywhere; lookups in the DNS and HTTP labs go directly from your browser to the services shown.")));
 }
